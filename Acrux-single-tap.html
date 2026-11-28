@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F0">
+<title>Acrux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500&family=Unbounded:wght@400&display=swap">
+<style>
+:root{
+  --paper:#FAF7F0;--ink:#1B2A4A;--soft:#5B6580;--mute:#8A93A8;
+  --line:#E3DCCB;--line2:#D9D1BC;--card:#fff;--hover:#F1ECDF;--err:#B3402A;
+  --bg:#EFEAD9;
+  --brand:'Sora',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --tag:'Unbounded',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ui:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);display:flex;align-items:center;justify-content:center;font-family:var(--ui);color:var(--ink)}
+button,textarea{font-family:inherit}
+button{-webkit-appearance:none;appearance:none;box-shadow:none}
+.ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+/* ---------- phone frame ---------- */
+#ph{position:relative;width:100%;max-width:400px;height:min(100vh,760px);height:min(var(--vh,100dvh),760px);border-radius:28px;overflow:hidden;background:var(--paper);border:1px solid var(--line2)}
+@media (max-width:480px){#ph{max-width:none;height:100vh;height:var(--vh,100dvh);border-radius:0;border:none}}
+
+/* ---------- screens ---------- */
+.scr{position:absolute;inset:0;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s ease,transform .25s ease;display:flex;flex-direction:column}
+.scr.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .55s ease .5s,transform .55s cubic-bezier(.22,1,.36,1) .5s}
+
+/* ---------- wordmark ---------- */
+#logo{position:absolute;left:50%;top:50%;font-family:var(--brand);font-size:40px;font-weight:500;letter-spacing:.04em;line-height:1;color:var(--ink);z-index:20;pointer-events:none;white-space:nowrap;will-change:transform,opacity;transform:translate(-50%,-50%);transition:transform 1s cubic-bezier(.76,0,.24,1)}
+
+/* ---------- home buttons (pill) ---------- */
+.hb{height:52px;border-radius:26px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit}
+.hb.p{background:var(--ink);color:var(--paper);border:none}
+.hb.s{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+
+/* ---------- bubbles ---------- */
+.bub{max-width:80%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.5;word-wrap:break-word}
+.bu{align-self:flex-end;background:var(--ink);color:var(--paper);border-bottom-right-radius:6px}
+.ba{align-self:flex-start;background:var(--card);color:var(--ink);border:1px solid var(--line);border-bottom-left-radius:6px;animation:up .45s cubic-bezier(.22,1,.36,1)}
+.ghost{position:absolute;z-index:9;will-change:transform,opacity;max-width:none}
+.dots{display:flex;gap:5px;padding:13px 14px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bn 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}
+.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bn{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- buttons ---------- */
+.bk{background:transparent;border:none;color:var(--ink);font-size:24px;cursor:pointer;padding:4px;display:flex}
+.topbar{height:52px;flex:none;display:flex;align-items:center;padding:0 14px}
+.mi{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;background:transparent;border:none;color:var(--ink);font-size:14px;cursor:pointer;text-align:left}
+.mi:hover{background:var(--hover)}
+.mi .ic{font-size:18px}
+.act{height:34px;padding:0 14px;border-radius:17px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);color:var(--ink);border:1px solid var(--line2)}
+.act.p,.use{background:var(--ink);color:var(--paper);border:1px solid var(--ink)}
+.use{height:32px;padding:0 14px;border-radius:16px;font-size:12px;font-weight:500;cursor:pointer;flex:none}
+.big,.ghost2{width:100%;height:48px;border-radius:24px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid var(--ink)}
+.big{background:var(--ink);color:var(--paper)}
+.ghost2{background:transparent;color:var(--ink)}
+
+/* ---------- templates & work ---------- */
+.grid{padding:12px 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow-y:auto;flex:1;align-content:start}
+.gc{height:76px;background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer;transition:border-color .2s,transform .15s}
+.gc:hover{border-color:var(--ink);transform:translateY(-2px)}
+.tl{padding:4px 20px 16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;flex:1}
+.tc{flex:none;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tc.link{cursor:pointer;transition:border-color .2s,transform .15s}
+.tc.link:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pv{height:96px;display:flex}
+.pv>div{flex:1;position:relative;overflow:hidden}
+.wpv{overflow:hidden}
+.wpv img{display:block;width:100%;object-fit:cover}
+.tf{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+.tn{font-size:13px;font-weight:500;color:var(--ink)}
+.tt{font-size:11px;color:var(--soft);margin-top:2px}
+
+/* ---------- theme popup ---------- */
+#ov{position:absolute;inset:0;background:rgba(27,42,74,.5);z-index:50;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+#ov.on{opacity:1;pointer-events:auto}
+#mc{width:84%;max-width:290px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:22px;transform:scale(.94) translateY(8px);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+#ov.on #mc{transform:none}
+.tb{display:block;width:100%;padding:13px;font-size:14px;font-weight:500;cursor:pointer;background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:12px;transition:border-color .2s,transform .15s}
+.tb:hover{border-color:var(--ink)}
+.tb:active{transform:scale(.98)}
+
+/* ---------- admin panel ---------- */
+#s-admin{padding:0 24px}
+#logo{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.attach-chip{display:flex;align-items:center;gap:7px;max-width:100%;padding:6px 8px;background:var(--card);border:1px solid var(--line);border-radius:11px;font-size:11px;color:var(--ink)}
+.attach-chip-name{max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attach-chip button{border:0;background:transparent;color:var(--soft);font-size:16px;padding:0 2px;cursor:pointer}
+.admin-row{cursor:pointer;transition:transform .16s,border-color .16s}
+.admin-row:active{transform:scale(.985)}
+.admin-detail-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 12px}
+.admin-detail-label{font-size:10px;letter-spacing:.12em;color:var(--mute);font-weight:600;margin-bottom:8px}
+.admin-detail-text{font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.admin-attachment{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:var(--paper)}
+.admin-attachment img{width:48px;height:48px;object-fit:cover;border-radius:8px}
+.admin-attachment button{margin-left:auto;border:1px solid var(--line2);background:var(--card);border-radius:14px;padding:6px 10px;color:var(--ink);font-size:11px}
+.admin-brand{font-family:var(--brand);font-size:11px;letter-spacing:.16em;color:var(--soft);margin:4px 0 18px}
+.admin-reply{width:100%;min-height:90px;border:1px solid var(--line2);border-radius:12px;padding:12px;background:var(--paper);color:var(--ink);font:13px/1.5 var(--ui);resize:vertical}
+.admin-sendrow{display:flex;gap:8px;margin-top:10px}
+.admin-sendrow button{flex:1}
+.admin-kicker{position:absolute;top:78px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);opacity:1;transform:translateY(0);transition:opacity .28s ease,transform .28s ease}
+.admin-kicker.fade{opacity:0;transform:translateY(-6px)}
+.admin-actions{position:absolute;left:28px;right:28px;top:59%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
+.admin-action{width:100%;height:52px;border-radius:26px;font-size:15px;font-weight:500;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 19px}
+.admin-action span:last-child{font-size:12px;color:var(--soft);font-weight:400}
+.admin-topbar{height:52px;flex:none;display:flex;align-items:center;padding:0 14px}
+.admin-heading{padding:22px 20px 12px;font-family:var(--brand);font-size:19px;font-weight:500;color:var(--ink);animation:adminHeading .35s ease both}
+.admin-list{flex:1;min-height:0;overflow-y:auto;padding:0 20px 24px;display:flex;flex-direction:column;gap:9px}
+.admin-empty{padding:24px 12px;text-align:center;color:var(--mute);font-size:12px;line-height:1.5}
+.admin-row{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink)}
+.admin-row-icon{width:36px;height:36px;border-radius:11px;background:var(--hover);display:flex;align-items:center;justify-content:center;flex:none;font-size:15px}
+.admin-row-main{flex:1;min-width:0}
+.admin-row-title{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-row-sub{font-size:11px;color:var(--soft);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-count{font-size:11px;color:var(--soft);padding:0 20px 10px}
+@keyframes adminHeading{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.admin-kicker,.admin-heading{transition:none;animation:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .scr,.scr.on,#logo,#mc,#ov{transition-duration:.01s !important;transition-delay:0s !important}
+  .ba{animation:none}.dots i{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div id="ph">
+
+  <div id="logo">Acrux</div>
+
+  <!-- Splash -->
+  <div id="s-splash" class="scr on"></div>
+
+  <!-- Home -->
+  <div id="s-home" class="scr">
+    <div style="padding:0 28px;position:absolute;left:0;right:0;top:41%;display:flex;flex-direction:column;gap:14px">
+      <button id="b-req" class="hb p">Share Your Requirements</button>
+      <button id="b-tpl" class="hb s">View Templates</button>
+      <button id="b-work" class="hb s">Our Work</button>
+    </div>
+    <div style="position:absolute;left:20px;right:20px;bottom:34px;text-align:center">
+      <div style="height:1px;background:var(--line2);margin-bottom:14px"></div>
+      <div style="font-family:var(--tag);font-weight:400;font-size:11px;letter-spacing:.02em;color:var(--soft)">Tell us. We build. You enjoy.</div>
+    </div>
+  </div>
+
+  <!-- Chat -->
+  <div id="s-chat" class="scr">
+    <div class="topbar">
+      <button id="back-chat" class="bk" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14l-4 -4l4 -4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/></svg></button>
+    </div>
+    <div style="flex:1;position:relative;min-height:0">
+      <div id="msgs" role="log" aria-live="polite" style="position:absolute;inset:0;overflow-y:auto;padding:8px 14px;display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+    <div style="flex:none;padding:8px 12px 16px;position:relative">
+      <div id="note" role="alert" style="display:none;margin:0 0 8px 4px;font-size:12px;color:var(--err)"></div>
+      <div id="chip" style="display:none;flex-wrap:wrap;gap:6px;margin:0 0 8px 4px;max-width:100%"></div>
+      <div id="menu" style="display:none;position:absolute;left:12px;bottom:68px;width:160px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 0;z-index:5">
+        <button class="mi" id="m-ph"><svg class="ic" viewBox="0 0 24 24"><path d="M15 8h.01"/><path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12"/><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5"/><path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3"/></svg>Photos</button>
+        <button class="mi" id="m-fi"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/></svg>Files</button>
+      </div>
+      <input type="file" id="f-ph" accept="image/*" multiple style="display:none">
+      <input type="file" id="f-fi" multiple style="display:none">
+      <div style="display:flex;gap:8px;align-items:flex-end">
+        <div id="pill" style="flex:1;display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line2);border-radius:24px;padding:4px 6px;min-height:46px">
+          <button id="plus" aria-label="Attach" style="width:34px;height:34px;flex:none;border-radius:50%;background:none;border:none;color:var(--ink);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg></button>
+          <textarea id="inp" rows="1" placeholder="Ask" style="flex:1;border:none;outline:none;background:transparent;resize:none;font-size:16px;line-height:1.4;color:var(--ink);padding:7px 4px;max-height:84px;height:34px;min-height:0"></textarea>
+        </div>
+        <button id="send" aria-label="Send" style="width:46px;height:46px;flex:none;border-radius:50%;background:var(--ink);color:var(--paper);border:none;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.35;transition:opacity .2s"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5l0 14"/><path d="M18 11l-6 -6"/><path d="M6 11l6 -6"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Template genres -->
+  <div id="s-genres" class="scr">
+    <div class="topbar">
+      <button id="back-genres" class="bk" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14l-4 -4l4 -4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/></svg></button>
+    </div>
+    <div class="grid" id="gc"></div>
+  </div>
+
+  <!-- Template list -->
+  <div id="s-list" class="scr">
+    <div class="topbar">
+      <button id="back-list" class="bk" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14l-4 -4l4 -4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/></svg></button>
+    </div>
+    <div id="lh" style="padding:0 20px 10px;font-size:12px;color:var(--soft);letter-spacing:.02em"></div>
+    <div class="tl" id="tl"></div>
+  </div>
+
+  <!-- Our Work: list -->
+  <div id="s-work" class="scr">
+    <div class="topbar">
+      <button id="back-work" class="bk" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14l-4 -4l4 -4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/></svg></button>
+    </div>
+    <div style="padding:0 20px 10px;font-size:12px;color:var(--soft);letter-spacing:.02em">Selected projects</div>
+    <div class="tl" id="wl"></div>
+  </div>
+
+  <!-- Our Work: detail -->
+  <div id="s-detail" class="scr">
+    <div class="topbar">
+      <button id="back-detail" class="bk" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14l-4 -4l4 -4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/></svg></button>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:4px 20px 20px">
+      <div id="dpv" class="wpv" style="border-radius:18px;border:1px solid var(--line)"></div>
+      <div id="dn" style="font-family:var(--brand);font-weight:500;font-size:22px;margin-top:16px;color:var(--ink)"></div>
+      <div id="dt" style="font-size:12px;color:var(--soft);margin-top:4px"></div>
+      <div id="dd" style="font-size:14px;line-height:1.55;color:var(--ink);margin-top:12px"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">
+        <button id="b-live" class="ghost2" style="display:none">View Live</button>
+        <button id="b-like" class="big">Build something like this</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Private Admin Panel -->
+  <div id="s-admin" class="scr">
+    <div id="admin-kicker" class="admin-kicker">Admin</div>
+    <div class="admin-actions">
+      <button id="admin-inbox" class="admin-action"><span>Inbox</span><span id="admin-inbox-count">0 users</span></button>
+      <button id="admin-files" class="admin-action"><span>Attachments</span><span id="admin-files-count">0 files</span></button>
+    </div>
+  </div>
+
+  <!-- Admin Inbox -->
+  <div id="s-admin-inbox" class="scr">
+    <div class="admin-topbar"><button id="back-admin-inbox" class="bk" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14l-4 -4l4 -4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/></svg></button></div>
+    <div class="admin-heading">Inbox</div>
+    <div id="admin-inbox-countline" class="admin-count">0 users</div>
+    <div id="admin-inbox-list" class="admin-list"><div class="admin-empty">No messages yet.</div></div>
+  </div>
+
+  <!-- Admin Attachments -->
+  <div id="s-admin-files" class="scr">
+    <div class="admin-topbar"><button id="back-admin-files" class="bk" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14l-4 -4l4 -4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/></svg></button></div>
+    <div class="admin-heading">Attachments</div>
+    <div id="admin-files-countline" class="admin-count">0 files</div>
+    <div id="admin-files-list" class="admin-list"><div class="admin-empty">No attachments yet.</div></div>
+  </div>
+
+  <!-- Admin submission detail -->
+  <div id="admin-detail" style="position:absolute;inset:0;z-index:45;background:var(--paper);display:none;flex-direction:column">
+    <div class="admin-topbar"><button id="close-admin-detail" class="bk" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14l-4 -4l4 -4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/></svg></button></div>
+    <div id="admin-detail-content" style="flex:1;overflow-y:auto;padding:8px 20px 24px"></div>
+  </div>
+
+  <!-- Theme popup -->
+  <div id="ov">
+    <div id="mc">
+      <div id="mt" style="font-family:var(--brand);font-weight:500;font-size:20px;text-align:center;letter-spacing:.02em;color:var(--ink)">Genre</div>
+      <div style="font-size:12px;color:var(--soft);text-align:center;margin:4px 0 18px">Select Theme</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="tb" data-t="Light">Light</button>
+        <button class="tb" data-t="Dark">Dark</button>
+        <button class="tb" data-t="Both">Both</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+var $ = function (i) { return document.getElementById(i); };
+var ph = $('ph'), att = null, busy = false, first = true, tm = null, mode = 'splash', stack = ['home'];
+var userMsgs = [], attNames = [], urls = [], offered = false, sel = { genre: '', theme: '', tpl: '' }, cur = null;
+
+/* ---- contact details for "Send your requirements" ---- */
+var WA_NUMBER = '923351106613';
+var EMAIL = 'Whos.vibe.coder@gmail.com';
+
+/* ---- OUR WORK: edit this list ----
+   name, tag, desc : text shown on the cards
+   image : screenshot URL or file path (leave '' to show a placeholder mockup)
+   live  : link to the live project (leave '' to hide the "View Live" button)
+   acc, dark, v   : placeholder mockup only (accent colour, dark or light, layout 0-3)   */
+var PROJECTS = [
+  { name: 'Hush', tag: 'Chat App · Mobile · Light', desc: 'A single-file mobile chat app with chats, calls and status tabs.', image: '', live: '', acc: '#4C7A6B', dark: false, v: 1 },
+  { name: 'LegalPDF', tag: 'Web Tools · Light', desc: 'Browser-based PDF tools: redact, merge, split, optimize and Bates numbering.', image: '', live: '', acc: '#5B7FA8', dark: false, v: 0 },
+  { name: 'Syed', tag: 'Portfolio · Desktop · Dark', desc: 'A hero website with a moving fluted-glass background and a 3D corridor carousel.', image: '', live: '', acc: '#B8945A', dark: true, v: 3 },
+  { name: 'Gallery Corridor', tag: '3D Experience · Scroll', desc: 'A realistic 3D gallery hallway that you scroll through.', image: '', live: '', acc: '#8A5FA3', dark: true, v: 2 }
+];
+
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+var FILE_ICON = '<svg class="ic" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/></svg>';
+var ARROW_UR = '<svg class="ic" viewBox="0 0 24 24" style="font-size:18px;color:var(--soft)"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg>';
+
+/* ---------- keyboard-safe viewport height ---------- */
+function setVH() {
+  var h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  document.documentElement.style.setProperty('--vh', h + 'px');
+}
+setVH();
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', function () { setVH(); logo(mode, true); toBottom(); });
+  window.visualViewport.addEventListener('scroll', function () { window.scrollTo(0, 0); });
+}
+window.addEventListener('resize', function () { setVH(); logo(mode, true); });
+
+/* ---------- wordmark: one element, moves between screens ---------- */
+function logoPos(m) {
+  var H = ph.clientHeight;
+  if (m === 'splash')    return [0, 1];
+  if (m === 'home')      return [-H * 0.25, 0.9];
+  if (m === 'chatEmpty') return [0, 0.9];
+  if (m === 'admin') return [26 - H / 2, 0.52];
+  return [26 - H / 2, 0.425]; /* top */
+}
+function logo(m, instant) {
+  var l = $('logo'), p = logoPos(m);
+  mode = m;
+  var t = 'translate(-50%,-50%) translateY(' + p[0] + 'px) scale(' + p[1] + ')';
+  if (instant) {
+    l.style.transition = 'none';
+    l.style.transform = t;
+    void l.offsetWidth;
+    l.style.transition = '';
+    return;
+  }
+  l.style.transform = t;
+  l.animate([{ opacity: 1 }, { opacity: .3, offset: .5 }, { opacity: 1 }], { duration: RM ? 1 : 1000, easing: 'ease-in-out' });
+}
+function show(n) {
+  ['splash', 'home', 'chat', 'genres', 'list', 'work', 'detail', 'admin', 'admin-inbox', 'admin-files'].forEach(function (s) {
+    $('s-' + s).classList.toggle('on', s === n);
+  });
+}
+
+/* ---------- navigation (history-aware: Android back works) ---------- */
+function closeModal() { $('ov').classList.remove('on'); }
+function render(n) {
+  closeModal();
+  if ($('menu')) $('menu').style.display = 'none';
+  show(n);
+  if (n === 'chat') logo(first ? 'chatEmpty' : 'chatTop');
+  else if (n === 'home') logo('home');
+  else if (n === 'admin' || n === 'admin-inbox' || n === 'admin-files') logo('admin');
+  else logo('top');
+  if (n === 'admin') {
+    $('admin-kicker').classList.remove('fade');
+    updateAdminCounts();
+  }
+  if (n === 'admin-inbox') renderAdminInbox();
+  if (n === 'admin-files') renderAdminFiles();
+}
+function go(n) {
+  stack.push(n);
+  try { history.pushState({ s: n }, '', '#' + n); } catch (e) {}
+  render(n);
+}
+function back() {
+  if (stack.length < 2) return;
+  try { if (history.state && history.state.s) { history.back(); return; } } catch (e) {}
+  stack.pop(); render(stack[stack.length - 1]);
+}
+window.addEventListener('popstate', function () {
+  if (stack.length > 1) { stack.pop(); render(stack[stack.length - 1]); }
+});
+
+/* ---------- private admin panel + locally stored submissions ---------- */
+var adminInboxItems = [], adminAttachmentItems = [], currentAdminItem = null, conversationAttachments = [], submissionSaved = false, lastSubmission = null;
+var DB_NAME = 'acrux-local-v1', DB_STORE = 'files';
+function openAcruxDB() {
+  return new Promise(function (resolve, reject) {
+    if (!window.indexedDB) return reject(new Error('Storage unavailable'));
+    var req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = function () { var db = req.result; if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE, { keyPath: 'id' }); };
+    req.onsuccess = function () { resolve(req.result); }; req.onerror = function () { reject(req.error); };
+  });
+}
+function dbPut(record) { return openAcruxDB().then(function (db) { return new Promise(function (resolve, reject) { var tx=db.transaction(DB_STORE,'readwrite'); tx.objectStore(DB_STORE).put(record); tx.oncomplete=function(){db.close();resolve();}; tx.onerror=function(){db.close();reject(tx.error);}; }); }); }
+function dbGet(id) { return openAcruxDB().then(function (db) { return new Promise(function (resolve,reject) { var r=db.transaction(DB_STORE,'readonly').objectStore(DB_STORE).get(id); r.onsuccess=function(){db.close();resolve(r.result||null);}; r.onerror=function(){db.close();reject(r.error);}; }); }); }
+function loadAdminData() {
+  try { adminInboxItems = JSON.parse(localStorage.getItem('acrux_submissions') || '[]'); } catch(e) { adminInboxItems=[]; }
+  adminAttachmentItems = [];
+  adminInboxItems.forEach(function (item) { (item.attachments||[]).forEach(function (a) { adminAttachmentItems.push(Object.assign({},a,{submissionId:item.id,client:item.client||'Client'})); }); });
+  updateAdminCounts();
+}
+function persistSubmission() {
+  if(submissionSaved && lastSubmission) return Promise.resolve(lastSubmission);
+  var id='AX-'+Date.now().toString(36).toUpperCase();
+  var files=conversationAttachments.map(function(a,i){return {id:id+'-'+i,name:a.name,type:a.file.type||'',size:a.file.size,img:a.img};});
+  var item={id:id,client:'Client submission',channel:'Pending',created:new Date().toISOString(),requirements:userMsgs.slice(),summary:summary(),attachments:files};
+  adminInboxItems.unshift(item); submissionSaved=true; lastSubmission=item;
+  try { localStorage.setItem('acrux_submissions',JSON.stringify(adminInboxItems)); } catch(e) { note('Submission saved for this session, but browser storage is full.'); }
+  var jobs=conversationAttachments.map(function(a,i){return dbPut({id:id+'-'+i,submissionId:id,name:a.name,type:a.file.type||'',size:a.file.size,blob:a.file});});
+  return Promise.all(jobs).then(function(){loadAdminData();return item;}).catch(function(){loadAdminData();return item;});
+}
+function updateAdminCounts() {
+  var users=adminInboxItems.length, files=adminAttachmentItems.length;
+  $('admin-inbox-count').textContent=users+(users===1?' message':' messages');
+  $('admin-files-count').textContent=files+(files===1?' file':' files');
+  $('admin-inbox-countline').textContent=users+(users===1?' message':' messages');
+  $('admin-files-countline').textContent=files+(files===1?' file':' files');
+}
+function adminRow(item,kind) {
+  var row=document.createElement('div');row.className='admin-row';
+  var icon=document.createElement('div');icon.className='admin-row-icon';icon.textContent=kind==='file'?(item.img?'▧':'↗'):'•';
+  var main=document.createElement('div');main.className='admin-row-main';
+  var title=document.createElement('div');title.className='admin-row-title';title.textContent=kind==='file'?item.name:(item.client||'Client submission');
+  var sub=document.createElement('div');sub.className='admin-row-sub';sub.textContent=kind==='file'?(item.client+' · '+formatSize(item.size)):(new Date(item.created).toLocaleString()+' · '+(item.attachments||[]).length+' attachments');
+  main.appendChild(title);main.appendChild(sub);row.appendChild(icon);row.appendChild(main);
+  if(kind==='message') row.onclick=function(){openAdminDetail(item);};
+  else row.onclick=function(){openAdminFile(item);};
+  return row;
+}
+function formatSize(n){if(!n)return '';return n<1024*1024?Math.max(1,Math.round(n/1024))+' KB':(n/1024/1024).toFixed(1)+' MB';}
+function renderAdminInbox(){var list=$('admin-inbox-list');list.innerHTML='';if(!adminInboxItems.length){var e=document.createElement('div');e.className='admin-empty';e.textContent='No messages yet.';list.appendChild(e);}else adminInboxItems.forEach(function(x){list.appendChild(adminRow(x,'message'));});updateAdminCounts();}
+function renderAdminFiles(){var list=$('admin-files-list');list.innerHTML='';if(!adminAttachmentItems.length){var e=document.createElement('div');e.className='admin-empty';e.textContent='No attachments yet.';list.appendChild(e);}else adminAttachmentItems.forEach(function(x){list.appendChild(adminRow(x,'file'));});updateAdminCounts();}
+function openAdminDetail(item){currentAdminItem=item;var root=$('admin-detail-content');root.innerHTML='';
+  var brand=document.createElement('div');brand.className='admin-brand';brand.textContent='ACRUX  /  CLIENT SUBMISSION';root.appendChild(brand);
+  var h=document.createElement('div');h.style.cssText='font:500 22px var(--brand);margin-bottom:5px';h.textContent='Project inquiry';root.appendChild(h);
+  var meta=document.createElement('div');meta.style.cssText='font-size:11px;color:var(--soft);margin-bottom:16px';meta.textContent=new Date(item.created).toLocaleString()+' · '+item.id;root.appendChild(meta);
+  var req=document.createElement('div');req.className='admin-detail-card';var lab=document.createElement('div');lab.className='admin-detail-label';lab.textContent='REQUIREMENTS';var body=document.createElement('div');body.className='admin-detail-text';body.textContent=(item.requirements||[]).join('\n\n')||'No written requirements.';req.appendChild(lab);req.appendChild(body);root.appendChild(req);
+  var files=document.createElement('div');files.className='admin-detail-card';var fl=document.createElement('div');fl.className='admin-detail-label';fl.textContent='ATTACHMENTS';files.appendChild(fl);
+  if(!(item.attachments||[]).length){var none=document.createElement('div');none.className='admin-detail-text';none.textContent='No attachments';files.appendChild(none);}else item.attachments.forEach(function(a){var line=document.createElement('div');line.className='admin-attachment';var ic=document.createElement('div');ic.style.cssText='width:38px;height:38px;border-radius:9px;background:var(--hover);display:flex;align-items:center;justify-content:center';ic.textContent=a.img?'▧':'↗';var nm=document.createElement('div');nm.style.cssText='min-width:0;flex:1;font-size:12px;overflow-wrap:anywhere';nm.textContent=a.name+' · '+formatSize(a.size);var open=document.createElement('button');open.textContent=a.img?'Preview':'Open';open.onclick=function(){openAdminFile(Object.assign({},a,{submissionId:item.id,client:item.client}));};line.appendChild(ic);line.appendChild(nm);line.appendChild(open);files.appendChild(line);});root.appendChild(files);
+  var reply=document.createElement('div');reply.className='admin-detail-card';var rl=document.createElement('div');rl.className='admin-detail-label';rl.textContent='ADMIN RESPONSE';var phone=document.createElement('input');phone.className='admin-reply';phone.style.minHeight='0';phone.style.marginBottom='8px';phone.placeholder='Client WhatsApp number (with country code)';phone.inputMode='tel';var email=document.createElement('input');email.className='admin-reply';email.style.minHeight='0';email.style.marginBottom='8px';email.placeholder='Client email address';email.type='email';var ta=document.createElement('textarea');ta.className='admin-reply';ta.placeholder='Write a response to the client…';var buttons=document.createElement('div');buttons.className='admin-sendrow';var wa=document.createElement('button');wa.className='act p';wa.textContent='WhatsApp';wa.onclick=function(){sendAdminReply('whatsapp',item,ta.value,phone.value,email.value);};var mail=document.createElement('button');mail.className='act';mail.textContent='Email';mail.onclick=function(){sendAdminReply('email',item,ta.value,phone.value,email.value);};buttons.appendChild(wa);buttons.appendChild(mail);reply.appendChild(rl);reply.appendChild(phone);reply.appendChild(email);reply.appendChild(ta);reply.appendChild(buttons);root.appendChild(reply);
+  $('admin-detail').style.display='flex';
+}
+function sendAdminReply(channel,item,message,phone,email){var body='ACRUX  /  ADMIN COMMUNICATION\n━━━━━━━━━━━━━━━━\n'+(message||'Thank you for your project inquiry. We will get back to you shortly.')+'\n\n━━━━━━━━━━━━━━━━\nACRUX.\nDISCOVER. DEFINE. CREATE.\nOfficial project communication';if(channel==='whatsapp'){var number=(phone||'').replace(/[^0-9]/g,'');if(!number){note('Enter the client WhatsApp number first.');return;}window.open('https://wa.me/'+number+'?text='+encodeURIComponent(body),'_blank','noopener');}else{if(!email||email.indexOf('@')<1){note('Enter the client email address first.');return;}window.open('mailto:'+email+'?subject='+encodeURIComponent('Acrux — Project response')+'&body='+encodeURIComponent(body),'_blank','noopener');}}
+function openAdminFile(item){dbGet(item.id).then(function(record){if(!record||!record.blob){note('This attachment is not available in local storage.');return;}var url=URL.createObjectURL(record.blob);var w=window.open(url,'_blank','noopener');if(!w){var a=document.createElement('a');a.href=url;a.download=item.name;a.click();}setTimeout(function(){URL.revokeObjectURL(url);},60000);}).catch(function(){note('Could not open this attachment.');});}
+function openAdminSection(section){$('admin-kicker').classList.add('fade');setTimeout(function(){go(section);},RM?0:280);}
+$('admin-inbox').onclick=function(){openAdminSection('admin-inbox');};$('admin-files').onclick=function(){openAdminSection('admin-files');};
+$('back-admin-inbox').onclick=back;$('back-admin-files').onclick=back;
+$('close-admin-detail').onclick=function(){$('admin-detail').style.display='none';};
+loadAdminData();
+
+function boot() {
+  $('admin-detail').style.display='none';
+  show('splash'); logo('splash', true); stack = ['home'];
+  try { history.replaceState(null, '', '#home'); } catch (e) {}
+  var fp;
+  try {
+    fp = (document.fonts && document.fonts.load)
+      ? Promise.race([Promise.all([document.fonts.load('500 40px Sora'), document.fonts.load('400 11px Unbounded')]), new Promise(function (r) { setTimeout(r, 1500); })])
+      : Promise.resolve();
+  } catch (e) { fp = Promise.resolve(); }
+  fp.catch(function () {}).then(function () {
+    $('logo').animate([{ opacity: 0 }, { opacity: 1 }], { duration: RM ? 1 : 1000, easing: 'ease' });
+    var seen = false;
+    try { seen = localStorage.getItem('acrux_seen') === '1'; localStorage.setItem('acrux_seen', '1'); } catch (e) {}
+    tm = setTimeout(function () { render('home'); }, RM ? 300 : (seen ? 700 : 1800));
+  });
+}
+
+/* Acrux wordmark: one normal tap opens the private Admin Panel. */
+$('logo').style.pointerEvents = 'auto';
+$('logo').style.cursor = 'pointer';
+$('logo').setAttribute('role', 'button');
+$('logo').setAttribute('tabindex', '0');
+$('logo').setAttribute('aria-label', 'Open Acrux Admin Panel');
+function activateAcruxLogo() {
+  var current = stack[stack.length - 1];
+  if (current === 'home') {
+    $('admin-kicker').classList.remove('fade');
+    go('admin');
+  } else if (current === 'admin') {
+    go('home');
+  }
+}
+$('logo').addEventListener('click', activateAcruxLogo);
+$('logo').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    activateAcruxLogo();
+  }
+});
+
+$('b-req').onclick = function () { go('chat'); };
+$('b-tpl').onclick = function () { go('genres'); };
+$('b-work').onclick = function () { go('work'); };
+['back-chat', 'back-genres', 'back-list', 'back-work', 'back-detail'].forEach(function (i) { $(i).onclick = back; });
+
+/* ---------- Our Work ---------- */
+function mock(p, h) {
+  var c = p.dark ? { bg: '#1B2A4A', bar: '#32456B', ln: '#4A5E86' } : { bg: '#F3EFE8', bar: '#D9D1BC', ln: '#C9C1AD' }, a = p.acc, k = h / 130;
+  var s = '<div style="background:' + c.bg + ';height:' + h + 'px"><div style="height:' + (10 * k) + 'px;background:' + c.bar + '"></div><div style="padding:' + (12 * k) + 'px ' + (14 * k) + 'px">';
+  if (p.v === 0) s += '<div style="height:' + (9 * k) + 'px;width:60%;background:' + c.ln + ';border-radius:5px"></div><div style="height:' + (7 * k) + 'px;width:40%;background:' + c.ln + ';border-radius:4px;margin-top:' + (7 * k) + 'px"></div><div style="height:' + (20 * k) + 'px;width:' + (56 * k) + 'px;background:' + a + ';border-radius:10px;margin-top:' + (12 * k) + 'px"></div>';
+  if (p.v === 1) s += '<div style="display:flex;gap:' + (8 * k) + 'px"><div style="flex:1;height:' + (56 * k) + 'px;background:' + c.ln + ';border-radius:8px"></div><div style="flex:1;height:' + (56 * k) + 'px;background:' + a + ';border-radius:8px"></div></div><div style="height:' + (7 * k) + 'px;width:50%;background:' + c.ln + ';border-radius:4px;margin-top:' + (10 * k) + 'px"></div>';
+  if (p.v === 2) s += '<div style="width:' + (38 * k) + 'px;height:' + (38 * k) + 'px;border-radius:50%;background:' + a + ';margin:0 auto"></div><div style="height:' + (8 * k) + 'px;width:60%;background:' + c.ln + ';border-radius:5px;margin:' + (10 * k) + 'px auto 0"></div><div style="height:' + (6 * k) + 'px;width:40%;background:' + c.ln + ';border-radius:4px;margin:' + (7 * k) + 'px auto 0"></div>';
+  if (p.v === 3) s += '<div style="display:flex;gap:' + (10 * k) + 'px"><div style="width:42%;height:' + (66 * k) + 'px;background:' + a + ';border-radius:8px"></div><div style="flex:1"><div style="height:' + (8 * k) + 'px;background:' + c.ln + ';border-radius:5px"></div><div style="height:' + (7 * k) + 'px;width:70%;background:' + c.ln + ';border-radius:4px;margin-top:' + (8 * k) + 'px"></div><div style="height:' + (7 * k) + 'px;width:50%;background:' + c.ln + ';border-radius:4px;margin-top:' + (8 * k) + 'px"></div></div></div>';
+  return s + '</div></div>';
+}
+function fillPreview(el, p, h) {
+  if (p.image) {
+    el.innerHTML = '';
+    var im = document.createElement('img');
+    im.alt = p.name; im.style.height = h + 'px';
+    im.onerror = function () { el.innerHTML = mock(p, h); };
+    im.src = p.image;
+    el.appendChild(im);
+  } else { el.innerHTML = mock(p, h); }
+}
+PROJECTS.forEach(function (p) {
+  var c = document.createElement('div'); c.className = 'tc link';
+  c.innerHTML = '<div class="wpv"></div><div class="tf"><div><div class="tn"></div><div class="tt"></div></div>' + ARROW_UR + '</div>';
+  fillPreview(c.querySelector('.wpv'), p, 120);
+  c.querySelector('.tn').textContent = p.name;
+  c.querySelector('.tt').textContent = p.tag;
+  c.onclick = function () {
+    cur = p;
+    fillPreview($('dpv'), p, 170);
+    $('dn').textContent = p.name; $('dt').textContent = p.tag; $('dd').textContent = p.desc;
+    $('b-live').style.display = p.live ? 'block' : 'none';
+    go('detail');
+  };
+  $('wl').appendChild(c);
+});
+$('b-live').onclick = function () { if (cur && cur.live) window.open(cur.live, '_blank', 'noopener'); };
+$('b-like').onclick = function () {
+  if (!cur) return;
+  $('inp').value = 'I\'d like something like "' + cur.name + '" (' + cur.tag.split(' · ')[0] + '). ';
+  grow(); upd(); go('chat');
+};
+
+/* ---------- templates ---------- */
+var genres = ['Portfolio', 'Business', 'E-commerce', 'Blog', 'Agency', 'Restaurant', 'Real Estate', 'Fitness', 'SaaS', 'Photography'];
+var tplNames = ['Classic', 'Minimal', 'Bold', 'Elegant'];
+var accents = ['#B8945A', '#4C7A6B', '#8A5FA3', '#5B7FA8'];
+
+genres.forEach(function (g) {
+  var d = document.createElement('div'); d.className = 'gc'; d.textContent = g;
+  d.onclick = function () { sel.genre = g; $('mt').textContent = g; $('ov').classList.add('on'); };
+  $('gc').appendChild(d);
+});
+$('ov').onclick = function (e) { if (e.target === $('ov')) closeModal(); };
+document.querySelectorAll('.tb').forEach(function (b) {
+  b.onclick = function () {
+    sel.theme = b.getAttribute('data-t'); closeModal(); renderList();
+    setTimeout(function () { go('list'); }, 200);
+  };
+});
+
+function half(theme, i) {
+  var c = theme === 'Dark' ? { bg: '#1B2A4A', bar: '#32456B', ln: '#4A5E86' } : { bg: '#F3EFE8', bar: '#D9D1BC', ln: '#C9C1AD' };
+  var a = accents[i], h = '<div style="height:10px;background:' + c.bar + '"></div><div style="padding:10px 12px">';
+  if (i === 0) h += '<div style="height:8px;width:62%;background:' + c.ln + ';border-radius:4px"></div><div style="height:6px;width:40%;background:' + c.ln + ';border-radius:3px;margin-top:6px"></div><div style="height:16px;width:44px;background:' + a + ';border-radius:8px;margin-top:10px"></div>';
+  if (i === 1) h += '<div style="display:flex;gap:6px"><div style="flex:1;height:44px;background:' + c.ln + ';border-radius:6px"></div><div style="flex:1;height:44px;background:' + a + ';border-radius:6px"></div></div><div style="height:6px;width:50%;background:' + c.ln + ';border-radius:3px;margin-top:8px"></div>';
+  if (i === 2) h += '<div style="width:30px;height:30px;border-radius:50%;background:' + a + ';margin:0 auto"></div><div style="height:7px;width:60%;background:' + c.ln + ';border-radius:4px;margin:8px auto 0"></div><div style="height:5px;width:40%;background:' + c.ln + ';border-radius:3px;margin:6px auto 0"></div>';
+  if (i === 3) h += '<div style="display:flex;gap:8px"><div style="width:42%;height:52px;background:' + a + ';border-radius:6px"></div><div style="flex:1"><div style="height:7px;background:' + c.ln + ';border-radius:4px"></div><div style="height:6px;width:70%;background:' + c.ln + ';border-radius:3px;margin-top:6px"></div><div style="height:6px;width:50%;background:' + c.ln + ';border-radius:3px;margin-top:6px"></div></div></div>';
+  return '<div style="background:' + c.bg + ';height:100%">' + h + '</div></div>';
+}
+function renderList() {
+  $('lh').textContent = sel.genre + ' · ' + sel.theme;
+  var tl = $('tl'); tl.innerHTML = ''; tl.scrollTop = 0;
+  tplNames.forEach(function (n, i) {
+    var name = sel.genre + ' · ' + n;
+    var card = document.createElement('div'); card.className = 'tc';
+    var inner = sel.theme === 'Both' ? '<div>' + half('Light', i) + '</div><div>' + half('Dark', i) + '</div>' : '<div>' + half(sel.theme, i) + '</div>';
+    card.innerHTML = '<div class="pv">' + inner + '</div><div class="tf"><div><div class="tn"></div><div class="tt"></div></div></div>';
+    card.querySelector('.tn').textContent = name;
+    card.querySelector('.tt').textContent = sel.theme + ' theme';
+    var b = document.createElement('button'); b.className = 'use'; b.textContent = 'Use this';
+    b.onclick = function () { useTemplate(name); };
+    card.querySelector('.tf').appendChild(b);
+    tl.appendChild(card);
+  });
+}
+function useTemplate(name) {
+  sel.tpl = name;
+  var th = sel.theme === 'Both' ? 'both light and dark themes' : 'a ' + sel.theme.toLowerCase() + ' theme';
+  $('inp').value = "I'd like a " + sel.genre.toLowerCase() + ' website with ' + th + ', based on the "' + name + '" template. ';
+  grow(); upd(); go('chat');
+}
+
+/* ---------- composer ---------- */
+function grow() { var a = $('inp'); a.style.height = '34px'; a.style.height = Math.min(a.scrollHeight, 84) + 'px'; }
+function upd() {
+  var ok = $('inp').value.trim().length > 0 || selectedAttachments.length > 0;
+  $('send').style.opacity = ok && !busy ? 1 : .35;
+}
+$('inp').oninput = function () { grow(); upd(); };
+$('inp').onfocus = function () { setTimeout(toBottom, 300); };
+$('inp').onkeydown = function (e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+};
+$('send').onclick = send;
+
+var noteT = null;
+function note(m) {
+  var n = $('note'); n.textContent = m; n.style.display = 'block';
+  clearTimeout(noteT); noteT = setTimeout(function () { n.style.display = 'none'; }, 3500);
+}
+
+/* ---------- multiple attachments: up to 5 images + 7 files ---------- */
+var selectedAttachments=[];
+$('plus').onclick=function(){var m=$('menu');m.style.display=m.style.display==='block'?'none':'block';};
+$('m-ph').onclick=function(){$('menu').style.display='none';$('f-ph').click();};
+$('m-fi').onclick=function(){$('menu').style.display='none';$('f-fi').click();};
+function renderAttachmentTray(){var box=$('chip');box.innerHTML='';box.style.display=selectedAttachments.length?'flex':'none';selectedAttachments.forEach(function(a){var chip=document.createElement('div');chip.className='attach-chip';var ico=document.createElement('span');ico.textContent=a.img?'▧':'↗';var name=document.createElement('span');name.className='attach-chip-name';name.textContent=a.name;var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Remove '+a.name);x.onclick=function(){var ix=selectedAttachments.indexOf(a);if(ix>-1)selectedAttachments.splice(ix,1);if(a.url)URL.revokeObjectURL(a.url);renderAttachmentTray();upd();};chip.appendChild(ico);chip.appendChild(name);chip.appendChild(x);box.appendChild(chip);});}
+function pick(e){var files=Array.prototype.slice.call(e.target.files||[]);e.target.value='';if(!files.length)return;var images=selectedAttachments.filter(function(a){return a.img;}).length;var docs=selectedAttachments.length-images;
+ files.forEach(function(f){if(f.size>10*1024*1024){note(f.name+' is over the 10 MB limit.');return;}if(/\.(exe|apk|bat|msi|sh)$/i.test(f.name)){note(f.name+' is not a supported file type.');return;}var img=f.type.indexOf('image/')===0;if(img&&images>=5){note('You can attach up to 5 images.');return;}if(!img&&docs>=7){note('You can attach up to 7 files.');return;}var a={name:f.name,img:img,file:f,url:img?URL.createObjectURL(f):null};selectedAttachments.push(a);if(img)images++;else docs++;});renderAttachmentTray();upd();}
+$('f-ph').onchange=pick;$('f-fi').onchange=pick;
+function clearChip(){selectedAttachments.forEach(function(a){if(a.url)try{URL.revokeObjectURL(a.url);}catch(e){}});selectedAttachments=[];renderAttachmentTray();}
+
+/* ---------- messages ---------- */
+function mk(cls,text,a){var d=document.createElement('div');d.className='bub '+cls;var items=Array.isArray(a)?a:(a?[a]:[]);items.forEach(function(x){if(x.img&&x.url){var im=document.createElement('img');im.src=x.url;im.alt='Attached image';im.style.cssText='display:block;max-width:100%;max-height:140px;border-radius:10px;margin-bottom:8px';d.appendChild(im);}else{var p=document.createElement('div');p.style.cssText='font-size:12px;margin-bottom:6px;opacity:.85';p.textContent='Attached: '+x.name;d.appendChild(p);}});if(text){var span=document.createElement('span');span.textContent=text;span.style.whiteSpace='pre-wrap';d.appendChild(span);}return d;}
+
+/* ---------- fake replies (matches the user's language) ---------- */
+function lang(t) {
+  if (/[\u0600-\u06FF]/.test(t)) return 'ur';
+  var w = t.toLowerCase().match(/[a-z]+/g) || [];
+  var k = ['hai','hain','kya','mujhe','chahiye','banao','banana','karo','karna','aap','tum','ko','ka','ki','ke','nahi','nai','hn','yaar','bhai','mera','meri','mere','ap','kaise','kar','sakte','bata','batao','acha','theek','shukriya','mein','main','wala','wali'];
+  var n = 0; w.forEach(function (x) { if (k.indexOf(x) > -1) n++; });
+  return n >= 1 ? 'rm' : 'en';
+}
+function reply(t, a) {
+  var l = lang(t);
+  if (l === 'ur') return a ? 'شکریہ، ریفرنس مل گیا۔ اسی انداز کو دیکھتے ہوئے آگے بڑھتے ہیں۔ کون سے صفحات چاہئیں؟' : 'آپ کی ضرورت نوٹ کر لی ہے۔ ڈیزائن کے رنگ اور انداز کے بارے میں مزید بتائیں۔';
+  if (l === 'rm') return a ? 'Reference mil gaya, shukriya. Isi style ko dekhte hue aage barhte hain. Aapko kaun se pages chahiye?' : 'Samajh gaya, aapki requirement note kar li hai. Design ka mood aur rang kaisa chahiye, thoda bata dein?';
+  return a ? 'Got your reference, thanks. I will follow that style. Which pages do you need?' : 'Got it, your requirement is noted. Could you tell me more about the style and colors you have in mind?';
+}
+
+function toBottom() { var m = $('msgs'); m.scrollTop = m.scrollHeight; }
+
+/* ---------- send requirements (WhatsApp / Email) ---------- */
+function summary(){var s='ACRUX  /  CLIENT SUBMISSION\n━━━━━━━━━━━━━━━━\n';if(sel.tpl)s+='Template: '+sel.tpl+' ('+sel.theme+')\n';userMsgs.forEach(function(m,i){s+='\n'+(i+1)+'. '+m+'\n';});if(conversationAttachments.length)s+='\nAttachments: '+conversationAttachments.map(function(a){return a.name;}).join(', ')+'\n';s+='\n━━━━━━━━━━━━━━━━\nACRUX.\nDISCOVER. DEFINE. CREATE.\nSubmitted through Acrux';return s;}
+function offerSend(){if(offered)return;offered=true;setTimeout(function(){var c=document.createElement('div');c.className='bub ba';var brand=document.createElement('div');brand.style.cssText='font:500 11px var(--brand);letter-spacing:.13em;margin-bottom:8px';brand.textContent='ACRUX  /  READY TO SUBMIT';var t=document.createElement('div');t.style.cssText='font-size:13px;line-height:1.5;margin-bottom:10px';t.textContent='Your requirements and selected attachments are ready. Choose where to send your branded project brief.';var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap';var w=document.createElement('button');w.className='act p';w.textContent='WhatsApp Business';w.onclick=function(){submitTo('whatsapp');};var m=document.createElement('button');m.className='act';m.textContent='Email';m.onclick=function(){submitTo('email');};row.appendChild(w);row.appendChild(m);c.appendChild(brand);c.appendChild(t);c.appendChild(row);$('msgs').appendChild(c);toBottom();},450);}
+function submitTo(channel){var body=summary();var target=channel==='whatsapp'?'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(body):'mailto:'+EMAIL+'?subject='+encodeURIComponent('Acrux — New project submission')+'&body='+encodeURIComponent(body);window.open(target,'_blank','noopener');persistSubmission().then(function(item){item.channel=channel==='whatsapp'?'WhatsApp Business':'Email';try{localStorage.setItem('acrux_submissions',JSON.stringify(adminInboxItems));}catch(e){}loadAdminData();note('Saved in this browser only. Shared Admin Panel sync and automatic file delivery need a connected backend.');});}
+
+function deliver(txt, a) {
+  var tp = document.createElement('div');
+  tp.className = 'bub ba dots'; tp.setAttribute('aria-label', 'Acrux is typing'); tp.innerHTML = '<i></i><i></i><i></i>';
+  $('msgs').appendChild(tp); toBottom();
+  setTimeout(function () {
+    tp.remove();
+    if (navigator.onLine === false) {
+      var e = mk('ba', "Couldn't get a reply. Please check your connection.");
+      var rb = document.createElement('button'); rb.className = 'act'; rb.textContent = 'Retry';
+      rb.style.marginTop = '8px'; rb.style.display = 'block';
+      rb.onclick = function () { e.remove(); busy = true; upd(); deliver(txt, a); };
+      e.appendChild(rb); $('msgs').appendChild(e); toBottom(); busy = false; upd(); return;
+    }
+    var aiBubble=mk('ba',reply(txt,a&&a.length?a:null));var aiBrand=document.createElement('div');aiBrand.style.cssText='font:500 10px var(--brand);letter-spacing:.12em;color:var(--soft);margin-bottom:6px';aiBrand.textContent='ACRUX  /  ASSISTANT';aiBubble.insertBefore(aiBrand,aiBubble.firstChild);$('msgs').appendChild(aiBubble);toBottom();
+    busy = false; upd(); offerSend();
+  }, 1700);
+}
+
+function send(){var txt=$('inp').value.trim();if(busy||(!txt&&!selectedAttachments.length))return;busy=true;var a=selectedAttachments.slice();if(txt)userMsgs.push(txt);a.forEach(function(x){attNames.push(x.name);conversationAttachments.push(x);});var ib=$('pill').getBoundingClientRect();$('inp').value='';grow();selectedAttachments=[];renderAttachmentTray();upd();if(first){first=false;logo('chatTop');}var b=mk('bu',txt,a);b.style.visibility='hidden';$('msgs').appendChild(b);toBottom();void ph.offsetWidth;var pr=ph.getBoundingClientRect(),r=b.getBoundingClientRect();var g=mk('bu ghost',txt,a);g.style.left=(r.left-pr.left)+'px';g.style.top=(r.top-pr.top)+'px';g.style.width=r.width+'px';ph.appendChild(g);var dx=ib.left-r.left+12,dy=ib.top-r.top+(ib.height-r.height)/2;var an=g.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.92)',opacity:0,offset:0},{opacity:1,offset:.25},{transform:'translate(0,0) scale(1)',opacity:1,offset:1}],{duration:RM?1:700,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});an.onfinish=function(){b.style.visibility='visible';g.remove();setTimeout(function(){deliver(txt,a);},150);};}
+
+boot();
+</script>
+</body>
+</html>
