@@ -1,0 +1,41 @@
+@media (min-width: 481px) {
+  #ph {
+    z-index: 2;
+    box-shadow: var(--depth);
+    transition: box-shadow 0.4s ease;
+  }
+  body,
+  .side,
+  .intro {
+    touch-action: none;
+  }
+  html:has(.stage.blue:not(.ink)),
+  html:has(.stage.blue:not(.ink)) body {
+    background: #0071e3;
+  }
+  html:has(.stage.charcoal:not(.ink)),
+  html:has(.stage.charcoal:not(.ink)) body {
+    background: #1d1d1f;
+  }
+  .stage.inking {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .stage.inking .intro-links button {
+    transition: none;
+  }
+  .stage.ink {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--bg);
+    will-change: clip-path;
+  }
+}
+@media (min-width: 900px) and (min-height: 600px) {
+  .stage.ink {
+    display: grid;
+  }
+}

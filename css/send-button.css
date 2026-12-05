@@ -1,0 +1,87 @@
+#ph .send {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--fill);
+  color: #8e8e93;
+  transition:
+    color 0.3s ease,
+    transform 0.15s;
+}
+#ph .send .ic {
+  position: relative;
+}
+#ph .send.full {
+  color: #fff;
+  transition:
+    color 0.4s ease 0.35s,
+    transform 0.15s;
+}
+#ph .liquid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+#ph .liquid i {
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4Q11.5-2 23 4T46 4V8H0Z'/%3E%3C/svg%3E");
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 92px;
+  height: 56px;
+  translate: 0 47px;
+  transition: translate 0.8s cubic-bezier(0.45, 0, 0.3, 1);
+  animation: wave linear infinite;
+  -webkit-mask:
+    var(--wave) 0 0/46px 8px repeat-x,
+    linear-gradient(#000 0 0) 0 7px/100% 49px no-repeat;
+  mask:
+    var(--wave) 0 0/46px 8px repeat-x,
+    linear-gradient(#000 0 0) 0 7px/100% 49px no-repeat;
+}
+#ph .liquid i:nth-child(1) {
+  background: #a9d2ff;
+  animation-duration: 1.9s;
+  transition-delay: 0.3s;
+}
+#ph .liquid i:nth-child(2) {
+  background: #4c9ff5;
+  animation-duration: 1.4s;
+  animation-direction: reverse;
+  transition-delay: 0.15s;
+}
+#ph .liquid i:nth-child(3) {
+  background: var(--blue);
+  animation-duration: 1.1s;
+  animation-delay: -0.4s;
+}
+#ph .full .liquid i {
+  translate: 0 -9px;
+}
+#ph .full .liquid i:nth-child(1) {
+  transition-delay: 0s;
+}
+#ph .full .liquid i:nth-child(3) {
+  transition-delay: 0.3s;
+}
+@keyframes wave {
+  to {
+    transform: translateX(-46px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ph .liquid i {
+    animation: none;
+    transition: none;
+  }
+}
