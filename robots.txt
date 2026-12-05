@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://naqvi-exe.github.io/Acrux/sitemap.xml
